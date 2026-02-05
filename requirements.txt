@@ -1,0 +1,24 @@
+# Core ML & GPU
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Transformers & Model serving
+transformers==4.50.3
+accelerate>=0.27.0
+safetensors>=0.4.0
+tokenizers>=0.14.0
+
+# Vision-language model utilities
+qwen-vl-utils>=0.0.1
+
+# Image processing
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+
+# Configuration & validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Fast attention for 2-3x speedup (requires CUDA compilation, RTX 3070 supported)
+flash-attn>=2.0.0

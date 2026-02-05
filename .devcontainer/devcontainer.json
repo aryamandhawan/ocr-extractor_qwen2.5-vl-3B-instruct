@@ -1,0 +1,48 @@
+{
+  "name": "Qwen2.5-VL-3B OCR+QA",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "HF_HOME": "/home/vscode/.cache/huggingface",
+    "PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:128",
+    "HF_TOKEN": "${localEnv:HF_TOKEN}",
+    "HUGGINGFACE_HUB_TOKEN": "${localEnv:HUGGINGFACE_HUB_TOKEN}"
+  },
+  "runArgs": [
+    "--gpus=all",
+    "--ipc=host",
+    "-e", "CUDA_VISIBLE_DEVICES=0"
+  ],
+  "mounts": [
+    "source=${localEnv:HOME}/.cache/huggingface,target=/home/vscode/.cache/huggingface,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python",
+        "python.formatting.provider": "black",
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.python",
+          "editor.formatOnSave": true
+        }
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "version": "latest",
+      "enableNonRootDocker": "true",
+      "moby": "true"
+    }
+  },
+  "postCreateCommand": "pip install -r /workspace/requirements.txt && echo '✅ Dependencies installed. Ready for GPU inference.'",
+  "forwardPorts": [8000, 8888]
+}

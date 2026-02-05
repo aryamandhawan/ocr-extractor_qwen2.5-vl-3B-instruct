@@ -1,0 +1,72 @@
+# =============================================================================
+# Docker Build Context Exclusions
+# =============================================================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+.github
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python cache
+*.pyc
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs (generated at runtime)
+*.log
+logs/
+build.log
+
+# Cache directories
+.cache
+
+# Documentation (not needed in container)
+*.md
+!README.md
+LICENSE
+
+# Images (mounted at runtime, not built into image)
+images/
+images_full/
+*.png
+*.jpg
+*.jpeg
+*.gif
+test_image.png
+
+# Old/backup files
+.old.*
+*.old
+*.bak
+*.backup
+
+# Extracted data (runtime generated)
+extracted_context.json
+
+# Node (if any)
+node_modules
+npm-debug.log
+
+# Devcontainer git (if nested)
+.devcontainer/.git
+
+# Misc
+$PROFILE.txt
