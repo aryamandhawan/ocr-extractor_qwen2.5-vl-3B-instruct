@@ -1,24 +1,32 @@
 {
-  "name": "Qwen2.5-VL-3B OCR+QA",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "name": "ML Vision OCR+QA",
   "build": {
     "dockerfile": "Dockerfile",
     "context": ".."
   },
   "remoteUser": "vscode",
   "remoteEnv": {
-    "HF_HOME": "/home/vscode/.cache/huggingface",
+    "HF_HOME": "${containerWorkspaceFolder}/.cache/huggingface",
     "PYTORCH_CUDA_ALLOC_CONF": "max_split_size_mb:128",
     "HF_TOKEN": "${localEnv:HF_TOKEN}",
     "HUGGINGFACE_HUB_TOKEN": "${localEnv:HUGGINGFACE_HUB_TOKEN}"
   },
+  // For GPU support on Linux, uncomment the following runArgs:
   "runArgs": [
     "--gpus=all",
     "--ipc=host",
     "-e", "CUDA_VISIBLE_DEVICES=0"
   ],
+  // For cache persistence, uncomment one of the following mounts:
+  // Linux/macOS:
   "mounts": [
-    "source=${localEnv:HOME}/.cache/huggingface,target=/home/vscode/.cache/huggingface,type=bind"
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.cache/huggingface,target=${containerWorkspaceFolder}/.cache/huggingface,type=bind,consistency=cached"
   ],
+  // // Or create a named volume (platform-agnostic):
+  // "mounts": [
+  //   "source=huggingface-cache,target=${containerWorkspaceFolder}/.cache/huggingface,type=volume"
+  // ],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -27,12 +35,13 @@
         "ms-toolsai.jupyter"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "/usr/bin/python",
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
         "python.formatting.provider": "black",
         "[python]": {
           "editor.defaultFormatter": "ms-python.python",
           "editor.formatOnSave": true
-        }
+        },
+        "terminal.integrated.cwd": "${containerWorkspaceFolder}"
       }
     }
   },
@@ -43,6 +52,6 @@
       "moby": "true"
     }
   },
-  "postCreateCommand": "pip install -r /workspace/requirements.txt && echo '✅ Dependencies installed. Ready for GPU inference.'",
+  "postCreateCommand": "pip install -r requirements.txt",
   "forwardPorts": [8000, 8888]
 }
